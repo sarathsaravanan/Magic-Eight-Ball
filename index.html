@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Eight Ball</title>
+    <style>
+        body {
+            background-color: #121212; 
+            font-family: 'Courier New', Courier, monospace;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .magic-ball {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle at 30% 30%, #444, #000);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        
+        .window-rim {
+            width: 160px;
+            height: 160px;
+            background-color: #1a1a1a;
+            border: 6px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 20px #000;
+        }
+
+        
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 65px solid transparent;
+            border-right: 65px solid transparent;
+            border-top: 110px solid #1c3d8a; 
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+        .answer-display {
+            position: absolute;
+            top: -100px;
+            width: 80px;
+            text-align: center;
+            color: #dbeaff;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.2;
+            text-transform: uppercase;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .instructions {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="magic-ball">
+        <div class="window-rim">
+            <div class="triangle">
+                <span id="answer-text" class="answer-display">8</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="instructions">
+        Interacting via pop-ups...
+    </div>
+
+    <script>
+        var responses = [
+            "It is certain",
+            "Without a doubt",
+            "You may rely on it",
+            "Yes definitely",
+            "Ask again later",
+            "Concentrate and ask again",
+            "Don't count on it",
+            "My reply is no"
+        ];
+
+        var active = true;
+        var question = "";
+        var index = 0;
+        var answer = "";
+
+        
+        alert("Welcome to the Magic 8-Ball.\nThink of a Yes/No question.");
+
+        while (active) {
+            
+            question = prompt("Ask your question here:");
+
+            
+            if (question) {
+               
+                index = Math.floor(Math.random() * 8);
+                answer = responses[index];
+
+                
+                document.getElementById('answer-text').innerText = answer;
+
+                
+                alert("You asked: " + question + "\n\nThe 8-Ball says:\n" + answer);
+
+            } else {
+                alert("You must ask a question to receive an answer.");
+            }
+
+            
+            active = confirm("Shake the ball again?");
+        }
+
+        
+        document.getElementById('answer-text').innerText = "Bye";
+    </script>
+
+</body>
+</html>
